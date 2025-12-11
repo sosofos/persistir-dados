@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Recursos Catalogados</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="filtroTipo" (ionChange)="filtrar($event)">
+      <ion-segment-button value="todos">
+        <ion-label>Todos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="metalico">
+        <ion-label>Metálico</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="quimico">
+        <ion-label>Químico</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="tecido">
+        <ion-label>Tecido</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="mecanismo">
+        <ion-label>Mecanismo</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="comida">
+        <ion-label>Comida</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="adicionarRecurso()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <div *ngIf="recursos.length === 0" class="empty-state">
+    <ion-icon name="cube-outline"></ion-icon>
+    <h2>Nenhum recurso catalogado</h2>
+    <p>Explore o mundo e encontre materiais úteis para a reconstrução</p>
+  </div>
+
+  <ion-list *ngIf="recursos.length > 0">
+    <ion-item-sliding *ngFor="let recurso of recursos">
+      <ion-item>
+        <ion-icon 
+          [name]="getIconePorTipo(recurso.tipo)" 
+          [color]="getCorPorTipo(recurso.tipo)" 
+          slot="start">
+        </ion-icon>
+        <ion-label>
+          <h2><strong>{{recurso.nome}}</strong></h2>
+          <p>Quantidade: {{recurso.quantidade}} | Local: {{recurso.localizacao}}</p>
+          <p class="utilidade">{{recurso.utilidade}}</p>
+          <p class="data">Encontrado em: {{recurso.dataEncontro | date:'dd/MM/yyyy HH:mm'}}</p>
+        </ion-label>
+        <ion-badge [color]="getCorPorTipo(recurso.tipo)" slot="end">
+          {{recurso.tipo}}
+        </ion-badge>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editarRecurso(recurso)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="excluirRecurso(recurso)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+</ion-content>

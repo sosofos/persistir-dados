@@ -1,0 +1,83 @@
+.header-story {
+  text-align: center;
+  margin: 20px 0;
+
+  .spark-icon {
+    font-size: 48px;
+    animation: pulse 2s infinite;
+  }
+
+  h2 {
+    color: var(--ion-color-warning);
+    margin: 10px 0;
+  }
+
+  .story-text {
+    font-style: italic;
+    color: var(--ion-color-medium);
+    padding: 0 20px;
+  }
+}
+
+.stat-card {
+  margin: 8px 0;
+  
+  ion-card-content {
+    text-align: center;
+    padding: 20px;
+
+    ion-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 32px;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+
+  &.recursos {
+    ion-icon { color: var(--ion-color-primary); }
+    h3 { color: var(--ion-color-primary); }
+  }
+
+  &.locais {
+    ion-icon { color: var(--ion-color-secondary); }
+    h3 { color: var(--ion-color-secondary); }
+  }
+
+  &.perigos {
+    ion-icon { color: var(--ion-color-danger); }
+    h3 { color: var(--ion-color-danger); }
+  }
+
+  &.seguros {
+    ion-icon { color: var(--ion-color-success); }
+    h3 { color: var(--ion-color-success); }
+  }
+}
+
+.tip-card {
+  margin-top: 20px;
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 152, 0, 0.1) 100%);
+  border-left: 4px solid var(--ion-color-warning);
+
+  ion-card-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ion-color-warning);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
