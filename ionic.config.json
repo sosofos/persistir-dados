@@ -1,0 +1,7 @@
+{
+  "name": "persdados",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
